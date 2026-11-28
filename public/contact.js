@@ -14,10 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const requestType = params.get('request')?.trim();
   const inquiryType = form.elements.inquiry_type;
   const requestConfig = {
-    technical: { type: 'Technical document request', message: `Please send the current technical specification and method statement${requestedService ? ` for ${requestedService}` : ''}.` },
+    technical: { type: 'Technical consultation', message: `Please send the current technical specification and method statement${requestedService ? ` for ${requestedService}` : ''}.` },
     quote: { type: 'Quotation request', message: 'Please provide a quotation for the following project:\n\nProject name:\nSite location:\nFoundation type:\nTesting scope and quantity:\nTarget load (if applicable):\nRequired date:' },
-    equipment: { type: 'Technical inquiry', message: 'Please provide the current equipment schedule and testing capacity for the following requirement:\n\n' },
-    certificate: { type: 'General enquiry', message: 'Please send the current ISO certificate and applicable scope.' },
+    equipment: { type: 'Pile testing', message: 'Please provide the current equipment schedule and testing capacity for the following requirement:\n\n' },
+    certificate: { type: 'Quotation request', message: 'Please send the current ISO certificate and applicable scope.' },
     event: { type: 'Media / event', message: 'Event name and organizer:\nProposed date:\nParticipation request:\n' },
     training: { type: 'Training', message: 'Please advise on current technical training availability for:\n\n' },
   };
@@ -65,17 +65,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (!FORMSPREE_ENDPOINT.startsWith('https://formspree.io/f/')) {
-      const subject = encodeURIComponent(`Website ${data.inquiry_type}: ${data.service || 'General enquiry'}`);
+      const subject = encodeURIComponent(`Website ${data.inquiry_type}: ${data.service || 'General quote request'}`);
       const body = encodeURIComponent([
         `Name: ${data.first_name} ${data.last_name}`,
         `Company: ${data.company || 'Not provided'}`,
         `Email: ${data.email}`,
         `Phone: ${data.phone || 'Not provided'}`,
-        `Service: ${data.service || 'General enquiry'}`,
+        `Service: ${data.service || 'General quote request'}`,
         '',
         data.message
       ].join('\n'));
-      showResult('success', 'Opening your email application with this enquiry. Please review and send the prepared message.');
+      showResult('success', 'Opening your email application with this quote request. Please review and send the prepared message.');
       window.location.href = `mailto:info@piletest.lk?subject=${subject}&body=${body}`;
       return;
     }
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       const formData = new FormData(form);
-      formData.set('_subject', `Website ${data.inquiry_type}: ${data.service || 'General enquiry'}`);
+      formData.set('_subject', `Website ${data.inquiry_type}: ${data.service || 'General quote request'}`);
       formData.set('submitted_at', new Date().toISOString());
       formData.set('page_url', window.location.href);
 
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (res.ok) {
         showResult('success',
-          '✅ Message sent! We will contact you within 1 business day.');
+          '✅ Quote request sent. We will contact you within 1 business day.');
         form.reset();
       } else {
         const errMsg = Array.isArray(json.errors)
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '❌ Could not connect to server. Please call us: +94 70 3 600 600');
     } finally {
       btn.disabled    = false;
-      btn.textContent = 'Send Enquiry →';
+      btn.textContent = 'Send Quote Request →';
     }
   });
 
